@@ -1,12 +1,48 @@
-{% if request.target == "clash" or request.target == "clashr" %}
+{% if request.target == "clash" %}
 
-port: {{ default(global.clash.http_port, "7890") }}
+mixed-port: {{ default(global.clash.http_port, "7890") }}
 socks-port: {{ default(global.clash.socks_port, "7891") }}
 allow-lan: {{ default(global.clash.allow_lan, "true") }}
 mode: Rule
 ipv6: false
 log-level: {{ default(global.clash.log_level, "info") }}
 external-controller: {{ default(global.clash.external_controller, "127.0.0.1:9090") }}
+{% if default(request.magisk, "") == "1" %}
+redir-port: 9797
+tproxy-port: 9898
+bind-address: '*'
+unified-delay: false
+tcp-concurrent: true
+find-process-mode: always
+external-ui: ./dashboard
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
+tun:
+  enable: true
+  device: meta
+  stack: gvisor
+  dns-hijack: [any:53, tcp://any:53]
+  udp-timeout: 300
+  auto-route: true
+  auto-redirect: false
+  auto-detect-interface: true
+  strict-route: false
+{% endif %}
 dns:
   enable: true
   ipv6: false
