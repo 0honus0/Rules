@@ -22,7 +22,8 @@ Sub-Store 的「Mihomo 配置」来源选择组合订阅，添加「脚本操作
 
 - `quantumultx.conf` 是不含节点或分享凭据的公共基础配置，沿用原有 DNS、本地规则和重写。
 - 节点由 Sub-Store 组合订阅 `honus` 提供；策略组通过资源标签 `Honus` 动态选择节点。
-- 每条原远程规则由 Sub-Store 的 `qx-rule-*` 文件单独管理并分享。QuanX 用原配置中的资源解析器转换规则，并通过 `force-policy` 指向原策略组。
-- 在 Sub-Store 的 `honus-qx` 文件中，远程来源指向 `quantumultx.conf`，私有本地内容追加 `[server_remote]` 和 `[filter_remote]`。不要把含分享令牌的本地内容提交到公开仓库。
+- 远程规则在 `quantumultx.conf` 的 `[filter_remote]` 中管理，由 QuanX 直接下载；QuanX 使用原配置中的资源解析器转换规则，并通过 `force-policy` 指向原策略组。
+- 在 Sub-Store 的 `honus-qx` 文件中，远程来源指向 `quantumultx.conf`，私有本地内容仅追加 `[server_remote]` 节点订阅。不要把含分享令牌的本地内容提交到公开仓库。
+- 规则由 QuanX 设备访问相应网址获取；修改规则源或策略后，须重新下载完整配置，规则列表内容更新则按资源的更新间隔获取。
 - 规则解析器会去重，并移除原列表中的 `no-resolve`；不要将此描述为与原始规则字节完全一致。
 - `quantumultx.conf` 不包含 MITM 证书；是否启用 MITM 由使用者另行配置。
