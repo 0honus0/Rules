@@ -1,0 +1,408 @@
+# Sub-Store 的 Mihomo 公共覆写
+# 节点由组合订阅动态注入；此文件维护核心配置、策略组和分流规则。
+
+# ==================== 基础设置 ====================
+mixed-port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+ipv6: false
+log-level: info
+external-controller: 127.0.0.1:9090
+
+# ==================== DNS ====================
+dns:
+  enable: true
+  ipv6: false
+  listen: 127.0.0.1:1053
+  use-hosts: true
+  enhanced-mode: fake-ip
+  use-system-hosts: false
+  fake-ip-filter:
+    # 局域网与本地域名
+    - '*.lan'
+    - '*.localdomain'
+    - '*.example'
+    - '*.invalid'
+    - '*.localhost'
+    - '*.test'
+    - '*.local'
+    - '*.home.arpa'
+    # 时间同步
+    - time.*.com
+    - time.*.gov
+    - time.*.edu.cn
+    - time.*.apple.com
+    - time1.*.com
+    - time2.*.com
+    - time3.*.com
+    - time4.*.com
+    - time5.*.com
+    - time6.*.com
+    - time7.*.com
+    - ntp.*.com
+    - ntp1.*.com
+    - ntp2.*.com
+    - ntp3.*.com
+    - ntp4.*.com
+    - ntp5.*.com
+    - ntp6.*.com
+    - ntp7.*.com
+    - '*.time.edu.cn'
+    - '*.ntp.org.cn'
+    - +.pool.ntp.org
+    - time1.cloud.tencent.com
+    # STUN 与系统网络检测
+    - stun.*.*
+    - stun.*.*.*
+    - swscan.apple.com
+    - mesu.apple.com
+    - '*.msftconnecttest.com'
+    - '*.msftncsi.com'
+
+  # 查询域名使用的 DNS
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - tls://119.29.29.29
+    - tls://223.5.5.5
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+
+  # 解析代理节点域名使用的 DNS
+  proxy-server-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+
+# ==================== 策略组 ====================
+# include-all 自动包含组合订阅中的全部节点。
+proxy-groups:
+
+  # 主策略：自动测速、直连和所有节点。
+  - name: 🔰 节点选择
+    type: select
+    proxies:
+      - ♻️ 自动选择
+      - 🎯 全球直连
+    include-all: true
+
+  # 自动测速：每 300 秒检测一次。
+  - name: ♻️ 自动选择
+    type: url-test
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+    include-all: true
+
+  # AI 服务。
+  - name: 🤖 AI
+    type: select
+    proxies:
+      - 🔰 节点选择
+      - ♻️ 自动选择
+      - 🎯 全球直连
+    include-all: true
+
+  # 自定义站点。
+  - name: 👤 OWN
+    type: select
+    proxies:
+      - 🔰 节点选择
+      - ♻️ 自动选择
+      - 🎯 全球直连
+    include-all: true
+
+  # 海外媒体。
+  - name: 🌍 国外媒体
+    type: select
+    proxies:
+      - 🔰 节点选择
+      - ♻️ 自动选择
+      - 🎯 全球直连
+    include-all: true
+
+  # 微软服务。
+  - name: Ⓜ️ 微软服务
+    type: select
+    proxies:
+      - 🎯 全球直连
+      - 🔰 节点选择
+    include-all: true
+
+  # 苹果服务。
+  - name: 🍎 苹果服务
+    type: select
+    proxies:
+      - 🔰 节点选择
+      - 🎯 全球直连
+      - ♻️ 自动选择
+    include-all: true
+
+  # 国内与直连流量。
+  - name: 🎯 全球直连
+    type: select
+    proxies:
+      - DIRECT
+    include-all: true
+
+  # 广告拦截。
+  - name: 🛑 全球拦截
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+
+  # 未命中其他规则的流量。
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🔰 节点选择
+      - 🎯 全球直连
+      - ♻️ 自动选择
+    include-all: true
+
+# ==================== 远程规则集 ====================
+# 规则由 Mihomo 设备直连下载，每 86400 秒更新一次。
+# 新增规则集时，记得同时在下方 rules 中添加对应引用。
+rule-providers:
+
+  # AI 服务
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/AI.list
+    url: https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Ai.list
+    proxy: DIRECT
+
+  # 自定义代理
+  Proxy:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Proxy.list
+    url: https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Proxy.list
+    proxy: DIRECT
+
+  # Telegram
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Telegram.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    proxy: DIRECT
+
+  # GitHub
+  GitHub:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/GitHub.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/GitHub/GitHub.list
+    proxy: DIRECT
+
+  # Google
+  Google:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Google.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Google/Google.list
+    proxy: DIRECT
+
+  # Steam
+  Steam:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Steam.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Steam/Steam.list
+    proxy: DIRECT
+
+  # 自定义直连
+  Direct:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Direct.list
+    url: https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Direct.list
+    proxy: DIRECT
+
+  # 中国域名
+  ChinaDomain:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaDomain.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaDomain.list
+    proxy: DIRECT
+
+  # 中国媒体
+  ChinaMedia:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaMedia.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaMedia.list
+    proxy: DIRECT
+
+  # 局域网
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/LocalAreaNetwork.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    proxy: DIRECT
+
+  # 中国企业 IP
+  ChinaCompanyIP:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaCompanyIP.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    proxy: DIRECT
+
+  # 微信
+  WeChat:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/WeChat.list
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/WeChat.list
+    proxy: DIRECT
+
+  # 个人站点
+  Own:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Own.list
+    url: https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Own.list
+    proxy: DIRECT
+
+  # YouTube Music
+  YouTubeMusic:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/YouTubeMusic.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/YouTubeMusic/YouTubeMusic.list
+    proxy: DIRECT
+
+  # Netflix
+  Netflix:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Netflix.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Netflix/Netflix.list
+    proxy: DIRECT
+
+  # YouTube
+  YouTube:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/YouTube.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/YouTube/YouTube.list
+    proxy: DIRECT
+
+  # 微软
+  Microsoft:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Microsoft.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    proxy: DIRECT
+
+  # 苹果
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Apple.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    proxy: DIRECT
+
+  # 广告拦截
+  BanAD:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/BanAD.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    proxy: DIRECT
+
+  # 自定义拦截
+  Reject:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Reject.list
+    url: https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/Reject.list
+    proxy: DIRECT
+
+# ==================== 分流规则 ====================
+# 自上而下匹配；保留原 Subconverter 规则顺序。
+rules:
+
+  # AI 服务
+  - RULE-SET,AI,🤖 AI
+
+  # 代理、自定义代理与常用国际服务
+  - RULE-SET,Proxy,🔰 节点选择
+  - RULE-SET,Telegram,🔰 节点选择
+  - RULE-SET,GitHub,🔰 节点选择
+  - RULE-SET,Google,🔰 节点选择
+  - RULE-SET,Steam,🔰 节点选择
+
+  # 自定义直连、中国和局域网
+  - RULE-SET,Direct,🎯 全球直连
+  - RULE-SET,ChinaDomain,🎯 全球直连
+  - RULE-SET,ChinaMedia,🎯 全球直连
+  - RULE-SET,LocalAreaNetwork,🎯 全球直连
+  - RULE-SET,ChinaCompanyIP,🎯 全球直连
+  - RULE-SET,WeChat,🎯 全球直连
+  - GEOIP,CN,🎯 全球直连
+
+  # 个人站点
+  - RULE-SET,Own,👤 OWN
+
+  # 海外媒体
+  - RULE-SET,YouTubeMusic,🌍 国外媒体
+  - RULE-SET,Netflix,🌍 国外媒体
+  - RULE-SET,YouTube,🌍 国外媒体
+
+  # 微软和苹果服务
+  - RULE-SET,Microsoft,Ⓜ️ 微软服务
+  - RULE-SET,Apple,🍎 苹果服务
+
+  # 广告及自定义拦截
+  - RULE-SET,BanAD,🛑 全球拦截
+  - RULE-SET,Reject,🛑 全球拦截
+
+  # 兜底
+  - MATCH,🐟 漏网之鱼
