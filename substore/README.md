@@ -1,18 +1,20 @@
 # Sub-Store 配置
 
-## Mihomo 覆写
+## Mihomo 配置
 
 这套配置与 `../subconverter/all_base.tpl` / `../subconverter/rulesets.toml` 并存，不修改原 Subconverter 服务。
 
-- `mihomo.yaml`：原转换器的公共端口、DNS、10 个策略组，以及原有规则源和匹配顺序。Sub-Store 的组合订阅负责提供节点。
+- `mihomo.yaml`：公共配置模板，保留原转换器的端口、DNS、10 个策略组、规则源及匹配顺序；节点由 Sub-Store 的组合订阅注入。
 - `magisk.yaml`：Magisk/KernelSU 模块的增量配置，在 `mihomo.yaml` 之后应用。
 - `ytoo-dns.yaml`：可选；在 `mihomo.yaml` 后应用，效果对应原来的 `ytoo_dns=1`。
 
-Sub-Store 的「Mihomo 配置」来源选择组合订阅，添加「脚本操作 → 链接」并按顺序填写覆写 YAML 的 raw 链接：
+Sub-Store 的「Mihomo 配置」来源选择远程配置 `mihomo.yaml`，再添加「从订阅添加节点」操作，选择组合订阅 `honus` 并替换节点：
 
-- 桌面：`mihomo.yaml`。
-- Magisk：`mihomo.yaml` → `magisk.yaml`。
+- 桌面：远程 `mihomo.yaml` → 从组合订阅添加节点。
+- Magisk：远程 `mihomo.yaml` → 从组合订阅添加节点 → 覆写 `magisk.yaml`。
 - 需要 YTOO DNS 时再添加 `ytoo-dns.yaml`；新的分享链接不自动识别旧的 `ytoo_dns` 请求参数。
+
+`mihomo.yaml` 中的 `proxies: []` 是供 Sub-Store 填充的占位符；不要把它作为普通覆写直接应用于已有节点的配置，否则会清空节点。
 
 修改分流：在 `mihomo.yaml` 的 `rule-providers` 单独维护规则源，在 `rules` 保持引用和先后顺序一致。每个远程规则源由 Mihomo 设备按 `interval` 下载；首次下载要求设备能访问对应网址。实际规则内容不包含在 Sub-Store 输出中。规则按从上到下的顺序匹配。
 
