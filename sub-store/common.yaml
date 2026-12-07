@@ -1,0 +1,310 @@
+# 原转换器公共配置：桌面及 Magisk 共用；节点由 Sub-Store 注入。
+mixed-port: 7890
+socks-port: 7891
+allow-lan: true
+mode: Rule
+ipv6: false
+log-level: info
+external-controller: 127.0.0.1:9090
+dns:
+  enable: true
+  ipv6: false
+  listen: 127.0.0.1:1053
+  use-hosts: true
+  enhanced-mode: fake-ip
+  use-system-hosts: false
+  fake-ip-filter:
+  - '*.lan'
+  - '*.localdomain'
+  - '*.example'
+  - '*.invalid'
+  - '*.localhost'
+  - '*.test'
+  - '*.local'
+  - '*.home.arpa'
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time1.*.com
+  - time2.*.com
+  - time3.*.com
+  - time4.*.com
+  - time5.*.com
+  - time6.*.com
+  - time7.*.com
+  - ntp.*.com
+  - ntp1.*.com
+  - ntp2.*.com
+  - ntp3.*.com
+  - ntp4.*.com
+  - ntp5.*.com
+  - ntp6.*.com
+  - ntp7.*.com
+  - '*.time.edu.cn'
+  - '*.ntp.org.cn'
+  - +.pool.ntp.org
+  - time1.cloud.tencent.com
+  - stun.*.*
+  - stun.*.*.*
+  - swscan.apple.com
+  - mesu.apple.com
+  - '*.msftconnecttest.com'
+  - '*.msftncsi.com'
+  nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+  - tls://119.29.29.29
+  - tls://223.5.5.5
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+  - 119.29.29.29
+  - 223.5.5.5
+proxy-groups:
+- name: 🔰 节点选择
+  type: select
+  proxies:
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  include-all: true
+- name: ♻️ 自动选择
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  include-all: true
+- name: 🤖 AI
+  type: select
+  proxies:
+  - 🔰 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  include-all: true
+- name: 👤 OWN
+  type: select
+  proxies:
+  - 🔰 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  include-all: true
+- name: 🌍 国外媒体
+  type: select
+  proxies:
+  - 🔰 节点选择
+  - ♻️ 自动选择
+  - 🎯 全球直连
+  include-all: true
+- name: Ⓜ️ 微软服务
+  type: select
+  proxies:
+  - 🎯 全球直连
+  - 🔰 节点选择
+  include-all: true
+- name: 🍎 苹果服务
+  type: select
+  proxies:
+  - 🔰 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  include-all: true
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  include-all: true
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🔰 节点选择
+  - 🎯 全球直连
+  - ♻️ 自动选择
+  include-all: true
+rule-providers:
+  AI:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/AI.list
+    url: https://raw.githubusercontent.com/0honus0/SubconverterRule/master/Ai.list
+    proxy: DIRECT
+  Proxy:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Proxy.list
+    url: https://raw.githubusercontent.com/0honus0/SubconverterRule/master/Proxy.list
+    proxy: DIRECT
+  Telegram:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Telegram.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    proxy: DIRECT
+  GitHub:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/GitHub.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/GitHub/GitHub.list
+    proxy: DIRECT
+  Google:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Google.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Google/Google.list
+    proxy: DIRECT
+  Steam:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Steam.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Steam/Steam.list
+    proxy: DIRECT
+  Direct:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Direct.list
+    url: https://raw.githubusercontent.com/0honus0/SubconverterRule/master/Direct.list
+    proxy: DIRECT
+  ChinaDomain:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaDomain.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaDomain.list
+    proxy: DIRECT
+  ChinaMedia:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaMedia.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/refs/heads/master/Clash/ChinaMedia.list
+    proxy: DIRECT
+  LocalAreaNetwork:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/LocalAreaNetwork.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
+    proxy: DIRECT
+  ChinaCompanyIP:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/ChinaCompanyIP.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
+    proxy: DIRECT
+  WeChat:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/WeChat.list
+    url: https://raw.githubusercontent.com/NobyDa/Script/master/Surge/WeChat.list
+    proxy: DIRECT
+  Own:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Own.list
+    url: https://raw.githubusercontent.com/0honus0/SubconverterRule/master/Own.list
+    proxy: DIRECT
+  YouTubeMusic:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/YouTubeMusic.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/YouTubeMusic/YouTubeMusic.list
+    proxy: DIRECT
+  Netflix:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Netflix.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Netflix/Netflix.list
+    proxy: DIRECT
+  YouTube:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/YouTube.list
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/YouTube/YouTube.list
+    proxy: DIRECT
+  Microsoft:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Microsoft.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    proxy: DIRECT
+  Apple:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Apple.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    proxy: DIRECT
+  BanAD:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/BanAD.list
+    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
+    proxy: DIRECT
+  Reject:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    path: ./rule_provider/Reject.list
+    url: https://raw.githubusercontent.com/0honus0/SubconverterRule/refs/heads/master/Reject.list
+    proxy: DIRECT
+rules:
+- RULE-SET,AI,🤖 AI
+- RULE-SET,Proxy,🔰 节点选择
+- RULE-SET,Telegram,🔰 节点选择
+- RULE-SET,GitHub,🔰 节点选择
+- RULE-SET,Google,🔰 节点选择
+- RULE-SET,Steam,🔰 节点选择
+- RULE-SET,Direct,🎯 全球直连
+- RULE-SET,ChinaDomain,🎯 全球直连
+- RULE-SET,ChinaMedia,🎯 全球直连
+- RULE-SET,LocalAreaNetwork,🎯 全球直连
+- RULE-SET,ChinaCompanyIP,🎯 全球直连
+- RULE-SET,WeChat,🎯 全球直连
+- GEOIP,CN,🎯 全球直连
+- RULE-SET,Own,👤 OWN
+- RULE-SET,YouTubeMusic,🌍 国外媒体
+- RULE-SET,Netflix,🌍 国外媒体
+- RULE-SET,YouTube,🌍 国外媒体
+- RULE-SET,Microsoft,Ⓜ️ 微软服务
+- RULE-SET,Apple,🍎 苹果服务
+- RULE-SET,BanAD,🛑 全球拦截
+- RULE-SET,Reject,🛑 全球拦截
+- MATCH,🐟 漏网之鱼
