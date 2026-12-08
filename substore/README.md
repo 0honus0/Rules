@@ -14,7 +14,9 @@ Sub-Store 分别分享三个完整的「Mihomo 配置」文件，都在最后一
 - `honus-ytoo`：本地 YAML 顺序占位 → 加载 `mihomo.yaml` → 覆写 `ytoo-dns.yaml` → 添加节点。
 - `honus-magisk`：本地公共字段顺序占位 + 远程 `magisk.yaml`（本地优先合并）→ 加载 `mihomo.yaml` → 添加节点。
 
-链接覆写直接指向 YAML，不运行自定义 JavaScript。两份本地占位只用来保留旧版输出顺序，公共值均从 `mihomo.yaml` 取得。YTOO 使用独立分享，不需要 URL 参数。
+链接覆写直接指向 YAML，不运行自定义 JavaScript。两份本地占位只用来保留旧版输出顺序，公共值均从 `mihomo.yaml` 取得。
+
+YTOO 是普通 Mihomo 加 DNS 和 `hosts` 覆写，使用独立分享，不需要 `magisk.yaml` 或 URL 参数。若要在 Magisk 上使用 YTOO DNS，可在现有 Magisk 配置的公共 YAML 之后再应用 `ytoo-dns.yaml`，不用另建 `magisk.yaml`。
 
 远程配置地址使用 `master` 分支，不附加版本参数。仓库更新后按 GitHub 和 Sub-Store 的缓存周期生效。
 
@@ -29,7 +31,7 @@ Sub-Store 分别分享三个完整的「Mihomo 配置」文件，都在最后一
 - `quantumultx-base.conf` 提供通用、DNS 和策略组；`quantumultx-rules.conf` 提供分流和重写。两个片段都不含私有节点链接或证书。
 - 节点由 Sub-Store 组合订阅 `honus` 提供；策略组通过资源标签 `Honus` 动态选择节点。
 - 远程规则在 `quantumultx-rules.conf` 的 `[filter_remote]` 中管理，由 QuanX 直接下载；QuanX 使用原配置中的资源解析器转换规则，并通过 `force-policy` 指向原策略组。
-- `honus-qx` 依次合并公共基础配置、内部文件 `/api/file/honus-qx-nodes`、公共规则配置，最后用「远程优先」追加本地 `[mitm]`。这是普通文件的原生拼接，段落顺序与旧版一致。
+- `honus-qx` 用「远程优先」依次合并公共基础配置、公共规则配置，最后追加本地 `[server_remote]` 和 `[mitm]`。不另建私有节点文件，节点依然从组合订阅更新。
 - 规则由 QuanX 设备访问相应网址获取；修改规则源或策略后，须重新下载完整配置，规则列表内容更新则按资源的更新间隔获取。
 - 规则解析器会去重，并移除原列表中的 `no-resolve`；不要将此描述为与原始规则字节完全一致。
 - QuanX 的完整分享默认包含 Honus 的 MITM 证书，不需要额外参数。不要公开完整分享链接，也不要提交私有节点段或 `[mitm]` 内容。
