@@ -1,4 +1,4 @@
-# 可选：对应原转换器 ytoo_dns=1，按需放在公共覆写后。
+# YTOO 专用：在公共配置之后覆写 DNS 和 hosts。
 dns:
   enable: true
   ipv6: false

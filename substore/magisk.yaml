@@ -1,4 +1,4 @@
-# Magisk 增量覆写：在公共配置之后应用。
+# Magisk 专用配置：只维护透明代理与 TUN 相关的增量设置。
 redir-port: 9797
 tproxy-port: 9898
 bind-address: '*'
