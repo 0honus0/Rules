@@ -1,0 +1,21 @@
+version = 1
+
+[custom]
+clash_rule_base = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/profiles/magisk.tpl"
+enable_rule_generator = true
+overwrite_original_rules = false
+add_emoji = true
+remove_old_emoji = true
+
+# 与其他配置共用策略组、规则与节点命名。
+[[custom_groups]]
+import = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/groups.toml"
+
+[[rulesets]]
+import = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/rulesets.toml"
+
+[[rename_node]]
+import = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/rename.toml"
+
+[[emoji]]
+import = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/emoji.toml"
