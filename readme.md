@@ -10,4 +10,4 @@ Subconverter 订阅模板、策略组、规则与 QuanX 重写资源。
 
 普通 Mihomo 可继续用 `target=clash`，不加 `config`；QuanX 继续用原来的 `target=quanx` 订阅地址和参数。
 
-> 兼容期保留 `subconverter/` 下旧的大写规则列表和 `QuantumultX/` 路径，方便未更新的客户端继续下载。新维护的资源使用小写路径。
+> 规则、重写和脚本统一使用小写路径。如果客户端仍请求旧资源地址，用原订阅链接重新下载一次配置，订阅地址不用改。
