@@ -7,42 +7,6 @@ mode: Rule
 ipv6: false
 log-level: {{ default(global.clash.log_level, "info") }}
 external-controller: {{ default(global.clash.external_controller, "127.0.0.1:9090") }}
-{% if default(request.magisk, "") == "1" %}
-redir-port: 9797
-tproxy-port: 9898
-bind-address: '*'
-unified-delay: false
-tcp-concurrent: true
-find-process-mode: always
-external-ui: ./dashboard
-
-profile:
-  store-selected: true
-  store-fake-ip: true
-
-sniffer:
-  enable: true
-  override-destination: false
-  sniff:
-    HTTP:
-      ports: [80, 8080-8880]
-      override-destination: true
-    TLS:
-      ports: [443, 8443]
-    QUIC:
-      ports: [443, 8443]
-
-tun:
-  enable: true
-  device: meta
-  stack: gvisor
-  dns-hijack: [any:53, tcp://any:53]
-  udp-timeout: 300
-  auto-route: true
-  auto-redirect: false
-  auto-detect-interface: true
-  strict-route: false
-{% endif %}
 dns:
   enable: true
   ipv6: false
@@ -93,52 +57,6 @@ dns:
     - "*.msftconnecttest.com"
     - "*.msftncsi.com"
 
-{% if default(request.ytoo_dns, "") == "1" %}
-    # YTOO-only: media, music, game, speed-test and CDN exceptions
-    - music.163.com
-    - "*.music.163.com"
-    - "*.126.net"
-    - musicapi.taihe.com
-    - music.taihe.com
-    - songsearch.kugou.com
-    - trackercdn.kugou.com
-    - "*.kuwo.cn"
-    - api-jooxtt.sanook.com
-    - api.joox.com
-    - y.qq.com
-    - "*.y.qq.com"
-    - streamoc.music.tc.qq.com
-    - mobileoc.music.tc.qq.com
-    - isure.stream.qqmusic.qq.com
-    - dl.stream.qqmusic.qq.com
-    - aqqmusic.tc.qq.com
-    - amobile.music.tc.qq.com
-    - localhost.ptlogin2.qq.com
-    - "*.xiami.com"
-    - "*.music.migu.cn"
-    - music.migu.cn
-    - +.wotgame.cn
-    - +.wggames.cn
-    - +.wowsgame.cn
-    - +.wargaming.net
-    - "*.*.*.srv.nintendo.net"
-    - "*.*.stun.playstation.net"
-    - xbox.*.*.microsoft.com
-    - "*.*.xboxlive.com"
-    - "*.ipv6.microsoft.com"
-    - teredo.*.*.*
-    - teredo.*.*
-    - speedtest.cros.wr.pvp.net
-    - +.jjvip8.com
-    - www.douyu.com
-    - activityapi.huya.com
-    - activityapi.huya.com.w.cdngslb.com
-    - www.bilibili.com
-    - api.bilibili.com
-    - a.w.bilicdn1.com
-    - +.163cdn-ai.com
-{% endif %}
-
   nameserver:
     - 119.29.29.29
     - 223.5.5.5
@@ -147,24 +65,11 @@ dns:
     - https://doh.pub/dns-query
     - https://dns.alidns.com/dns-query
 
-{% if default(request.ytoo_dns, "") == "1" %}
-  # YTOO: resolve CDN aliases through the local mihomo DNS listener.
-  proxy-server-nameserver:
-    - udp://127.0.0.1:1053
-{% else %}
   # Normal subscription: resolve proxy servers directly through public DNS.
   proxy-server-nameserver:
     - 119.29.29.29
     - 223.5.5.5
-{% endif %}
 
-{% if default(request.ytoo_dns, "") == "1" %}
-hosts:
-  a1973dd7-a509.163cdn-ai.com: 28b67842-59fb-11f.163cdn-ai.com
-  aexbjbgp01.163cdn-ai.com: dd315eaa-59f5-11f1.163cdn-ai.com
-  aexgzbgp01.163cdn-ai.com: dd315eaa-59f5-11f2.163cdn-ai.com
-  aexshbgp01.163cdn-ai.com: dd315eaa-59f5-11f3.163cdn-ai.com
-{% endif %}
 {% if local.clash.new_field_name == "true" %}
 proxies: ~
 proxy-groups: ~
@@ -366,16 +271,6 @@ server=/mi.com/119.29.29.29
 server=/*.mi.com/119.29.29.29
 server=/xiaomi.com/119.29.29.29
 server=/*.xiaomi.com/119.29.29.29
-
-{% if default(request.ytoo_dns, "") == "1" %}
-# YTOO-only: map subscription hostnames to the CDN aliases.
-alias=/a1973dd7-a509.163cdn-ai.com/28b67842-59fb-11f.163cdn-ai.com
-alias=/aexbjbgp01.163cdn-ai.com/dd315eaa-59f5-11f1.163cdn-ai.com
-alias=/aexgzbgp01.163cdn-ai.com/dd315eaa-59f5-11f2.163cdn-ai.com
-alias=/aexshbgp01.163cdn-ai.com/dd315eaa-59f5-11f3.163cdn-ai.com
-{% else %}
-# Normal subscription: use the common DNS servers above without YTOO aliases.
-{% endif %}
 
 [policy]
 static=🤖 AI, direct, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/AI.png
