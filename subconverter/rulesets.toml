@@ -1,10 +1,10 @@
 [[rulesets]]
 group = "🤖 AI"
-ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Ai.list"
+ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/rules/ai.list"
 
 [[rulesets]]
 group = "🔰 节点选择"
-ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Proxy.list"
+ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/rules/proxy.list"
 
 # Telegram
 [[rulesets]]
@@ -28,7 +28,7 @@ ruleset = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/h
 
 [[rulesets]]
 group = "🎯 全球直连"
-ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Direct.list"
+ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/rules/direct.list"
 
 [[rulesets]]
 group = "🎯 全球直连"
@@ -56,7 +56,7 @@ ruleset = "[]GEOIP,CN"
 
 [[rulesets]]
 group = "👤 OWN"
-ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/Own.list"
+ruleset = "https://raw.githubusercontent.com/0honus0/Rules/master/subconverter/rules/own.list"
 
 [[rulesets]]
 group = "🌍 国外媒体"
@@ -84,7 +84,7 @@ ruleset = "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.
 
 [[rulesets]]
 group = "🛑 全球拦截"
-ruleset = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/Reject.list"
+ruleset = "https://raw.githubusercontent.com/0honus0/Rules/refs/heads/master/subconverter/rules/reject.list"
 
 [[rulesets]]
 group = "🐟 漏网之鱼"
